@@ -4,69 +4,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Rotina</title>
+    <title>NotaFácil - Minhas Notas</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>📅 Minha Rotina</h1>
-        <p>Organize seu dia e não esqueça suas tarefas!</p>
-    </header>
+<header>
+    <h1>🎓 NotaFácil</h1>
+    <p>Meu gerenciamento de notas escolares</p>
+</header>
 
-    <main class="container">
+<main class="container">
 
-        <section class="formulario">
-            <h2>Adicionar tarefa</h2>
+    <section class="painel">
+        <h2>Meu perfil</h2>
+        <input type="text" id="nomeAluno"
+            placeholder="Digite seu nome">
+        <button id="salvarNome">Salvar nome</button>
+    </section>
 
-            <input type="text" id="tarefa"
-                placeholder="Digite sua tarefa">
+    <section class="resumo">
+        <div class="card">
+            <h3 id="total">0</h3>
+            <p>Disciplinas</p>
+        </div>
+        <div class="card">
+            <h3 id="aprovadas">0</h3>
+            <p>Aprovadas</p>
+        </div>
+        <div class="card">
+            <h3 id="recuperacao">0</h3>
+            <p>Em recuperação</p>
+        </div>
+    </section>
 
-            <input type="date" id="data">
+    <section class="painel">
+        <h2 id="tituloFormulario">Adicionar disciplina</h2>
 
-            <input type="time" id="horario">
+        <form id="formNotas">
 
-            <button onclick="adicionarTarefa()">
-                Adicionar tarefa
+            <input type="hidden" id="idEdicao">
+
+            <label>Nome da disciplina</label>
+            <input type="text" id="disciplina"
+                placeholder="Ex: Matemática" required>
+
+            <div class="notas">
+                <div>
+                    <label>Nota 1</label>
+                    <input type="number" id="nota1"
+                        min="0" max="10" step="0.1"
+                        placeholder="0 a 10" required>
+                </div>
+
+                <div>
+                    <label>Nota 2</label>
+                    <input type="number" id="nota2"
+                        min="0" max="10" step="0.1"
+                        placeholder="0 a 10" required>
+                </div>
+
+                <div>
+                    <label>Nota 3</label>
+                    <input type="number" id="nota3"
+                        min="0" max="10" step="0.1"
+                        placeholder="0 a 10" required>
+                </div>
+
+                <div>
+                    <label>Nota 4</label>
+                    <input type="number" id="nota4"
+                        min="0" max="10" step="0.1"
+                        placeholder="0 a 10" required>
+                </div>
+            </div>
+
+            <button type="submit" id="btnSalvar">
+                Adicionar notas
             </button>
-        </section>
 
-        <section class="resumo">
-            <div class="card">
-                <h3 id="total">0</h3>
-                <p>Total</p>
-            </div>
+            <button type="button" id="cancelar" hidden>
+                Cancelar edição
+            </button>
 
-            <div class="card">
-                <h3 id="pendentes">0</h3>
-                <p>Pendentes</p>
-            </div>
+        </form>
+    </section>
 
-            <div class="card">
-                <h3 id="concluidas">0</h3>
-                <p>Concluídas</p>
-            </div>
-        </section>
+    <section class="painel">
+        <h2>Minhas disciplinas</h2>
 
-        <section class="lista">
-            <h2>Minhas tarefas</h2>
+        <input type="search" id="pesquisa"
+            placeholder="🔎 Pesquisar disciplina...">
 
-            <select id="filtro" onchange="mostrarTarefas()">
-                <option value="todas">Todas</option>
-                <option value="pendentes">Pendentes</option>
-                <option value="concluidas">Concluídas</option>
-            </select>
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Disciplina</th>
+                        <th>Nota 1</th>
+                        <th>Nota 2</th>
+                        <th>Nota 3</th>
+                        <th>Nota 4</th>
+                        <th>Média</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-            <ul id="listaTarefas"></ul>
-        </section>
+                <tbody id="listaNotas"></tbody>
+            </table>
+        </div>
 
-    </main>
+        <p id="vazio">Nenhuma disciplina cadastrada.</p>
+    </section>
 
-    <footer>
-        <p>Minha Rotina © 2026 - Organize seu cotidiano</p>
-    </footer>
+</main>
 
-    <script src="script.js"></script>
+<footer>
+    <p>NotaFácil © 2026 - Meu boletim escolar</p>
+</footer>
 
+<script src="script.js"></script>
 </body>
 </html>

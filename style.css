@@ -7,133 +7,158 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f0f2f5;
+    background: #f1f4fa;
     color: #333;
 }
 
 header {
-    background: #3157c8;
+    background: linear-gradient(135deg, #192f6b, #4169e1);
     color: white;
     text-align: center;
     padding: 35px 15px;
 }
 
 header h1 {
+    font-size: 32px;
     margin-bottom: 10px;
 }
 
 .container {
-    width: 90%;
-    max-width: 750px;
+    width: 92%;
+    max-width: 1100px;
     margin: 30px auto;
 }
 
-.formulario, .lista {
+.painel {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 10px #00000010;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000010;
 }
 
 h2 {
-    margin-bottom: 18px;
-    color: #3157c8;
+    color: #294a9b;
+    margin-bottom: 20px;
 }
 
-input, select {
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
     width: 100%;
-    padding: 13px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccd3e0;
     border-radius: 7px;
     font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #4169e1;
+    border-color: transparent;
 }
 
 button {
-    background: #3157c8;
+    background: #3458c5;
     color: white;
     border: none;
-    padding: 13px;
     border-radius: 7px;
+    padding: 12px 18px;
     cursor: pointer;
-    font-size: 15px;
-}
-
-.formulario button {
-    width: 100%;
+    font-weight: bold;
 }
 
 button:hover {
-    background: #203e9e;
+    opacity: 0.85;
 }
 
 .resumo {
     display: flex;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 15px;
+    margin-bottom: 22px;
 }
 
 .card {
     flex: 1;
     background: white;
-    text-align: center;
-    padding: 20px 5px;
+    padding: 22px;
     border-radius: 10px;
-    box-shadow: 0 3px 10px #00000010;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000010;
 }
 
 .card h3 {
-    color: #3157c8;
-    font-size: 25px;
+    color: #3458c5;
+    font-size: 28px;
 }
 
 .card p {
-    margin-top: 5px;
+    margin-top: 7px;
 }
 
-.lista ul {
-    list-style: none;
+.notas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
 }
 
-.item {
-    background: #f3f5fa;
-    padding: 15px;
-    margin-top: 10px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+.tabela {
+    overflow-x: auto;
 }
 
-.item.concluida {
-    opacity: 0.65;
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
 }
 
-.item.concluida .nome {
-    text-decoration: line-through;
+th {
+    background: #3458c5;
+    color: white;
 }
 
-.acoes {
-    display: flex;
-    gap: 5px;
+th, td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
 }
 
-.acoes button {
+tbody tr:hover {
+    background: #f0f4ff;
+}
+
+.aprovado {
+    color: #168044;
+    font-weight: bold;
+}
+
+.recuperacao {
+    color: #d17b00;
+    font-weight: bold;
+}
+
+.editar {
+    background: #e4a11b;
     padding: 8px;
-    font-size: 13px;
+    margin: 3px;
 }
 
-.btn-excluir {
+.excluir {
     background: #dc3545;
+    padding: 8px;
+    margin: 3px;
 }
 
-.btn-excluir:hover {
-    background: #a71d2a;
+#cancelar {
+    background: #777;
+    margin-left: 5px;
 }
 
-.vazio {
+#vazio {
     text-align: center;
     padding: 20px;
     color: #777;
@@ -141,21 +166,36 @@ button:hover {
 
 footer {
     text-align: center;
-    padding: 20px;
+    padding: 25px;
     color: #777;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 650px) {
+    .container {
+        width: 95%;
+    }
+
+    .painel {
+        padding: 17px;
+    }
+
+    .notas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .resumo {
-        flex-wrap: wrap;
+        gap: 7px;
     }
 
     .card {
-        min-width: 28%;
+        padding: 15px 5px;
     }
 
-    .item {
-        flex-direction: column;
-        align-items: flex-start;
+    .card h3 {
+        font-size: 22px;
+    }
+
+    .card p {
+        font-size: 12px;
     }
 }

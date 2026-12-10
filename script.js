@@ -1,149 +1,236 @@
 
-let tarefas = JSON.parse(
-    localStorage.getItem("tarefas")
+let disciplinas = JSON.parse(
+    localStorage.getItem("minhasNotas")
 ) || [];
 
-function salvar() {
-    localStorage.setItem(
-        "tarefas",
-        JSON.stringify(tarefas)
-    );
-}
+// Recuperar nome salvo
+document.getElementById("nomeAluno").value =
+    localStorage.getItem("nomeEstudante") || "";
 
-function adicionarTarefa() {
-    const nome = document.getElementById("tarefa").value.trim();
-    const data = document.getElementById("data").value;
-    const horario = document.getElementById("horario").value;
+// Salvar nome
+document.getElementById("salvarNome").addEventListener("click", function() {
+    const nome = document.getElementById("nomeAluno").value.trim();
 
-    if (nome === "") {
-        alert("Digite o nome da tarefa!");
+    if (!nome) {
+        alert("Digite seu nome!");
         return;
     }
 
-    const novaTarefa = {
-        id: Date.now(),
+    localStorage.setItem("nomeEstudante", nome);
+    alert("Nome salvo com sucesso!");
+});
+
+// Salvar disciplinas
+function salvarDados() {
+    localStorage.setItem(
+        "minhasNotas",
+        JSON.stringify(disciplinas)
+    );
+}
+
+// Cadastrar ou editar
+document.getElementById("formNotas").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const id = document.getElementById("idEdicao").value;
+    const nome = document.getElementById("disciplina").value.trim();
+
+    const notas = [
+        document.getElementById("nota1").value,
+        document.getElementById("nota2").value,
+        document.getElementById("nota3").value,
+        document.getElementById("nota4").value
+    ];
+
+    if (!nome || notas.some(n => n.trim() === "")) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    const valores = notas.map(Number);
+
+    if (valores.some(n => !Number.isFinite(n) || n < 0 || n > 10)) {
+        alert("As notas devem estar entre 0 e 10!");
+        return;
+    }
+
+    // Evitar disciplinas duplicadas
+    const duplicada = disciplinas.some(d =>
+        d.nome.toLowerCase() === nome.toLowerCase() &&
+        d.id !== Number(id)
+    );
+
+    if (duplicada) {
+        alert("Esta disciplina já está cadastrada!");
+        return;
+    }
+
+    const media = valores.reduce((soma, n) => soma + n, 0) / 4;
+
+    const registro = {
+        id: id ? Number(id) : Date.now(),
         nome: nome,
-        data: data,
-        horario: horario,
-        concluida: false
+        notas: valores,
+        media: media,
+        situacao: media >= 7 ? "Aprovado" : "Recuperação"
     };
 
-    tarefas.push(novaTarefa);
+    if (id) {
+        const indice = disciplinas.findIndex(d => d.id === Number(id));
 
-    salvar();
-    mostrarTarefas();
-
-    document.getElementById("tarefa").value = "";
-    document.getElementById("data").value = "";
-    document.getElementById("horario").value = "";
-}
-
-function concluirTarefa(id) {
-    tarefas = tarefas.map(tarefa => {
-        if (tarefa.id === id) {
-            tarefa.concluida = !tarefa.concluida;
+        if (indice !== -1) {
+            disciplinas[indice] = registro;
         }
 
-        return tarefa;
-    });
-
-    salvar();
-    mostrarTarefas();
-}
-
-function excluirTarefa(id) {
-    if (confirm("Deseja excluir esta tarefa?")) {
-        tarefas = tarefas.filter(
-            tarefa => tarefa.id !== id
-        );
-
-        salvar();
-        mostrarTarefas();
+        alert("Notas atualizadas com sucesso!");
+    } else {
+        disciplinas.push(registro);
+        alert("Notas cadastradas com sucesso!");
     }
+
+    salvarDados();
+    limparFormulario();
+    listarDisciplinas();
+});
+
+// Limpar formulário
+function limparFormulario() {
+    document.getElementById("formNotas").reset();
+    document.getElementById("idEdicao").value = "";
+
+    document.getElementById("btnSalvar").textContent =
+        "Adicionar notas";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Adicionar disciplina";
+
+    document.getElementById("cancelar").hidden = true;
 }
 
-function mostrarTarefas() {
-    const lista = document.getElementById("listaTarefas");
-    const filtro = document.getElementById("filtro").value;
+// Listar disciplinas
+function listarDisciplinas() {
+    const lista = document.getElementById("listaNotas");
+    const termo = document.getElementById("pesquisa").value.toLowerCase();
 
     lista.innerHTML = "";
 
-    let filtradas = tarefas.filter(tarefa => {
-        if (filtro === "pendentes") {
-            return !tarefa.concluida;
-        }
+    const resultado = disciplinas.filter(d =>
+        d.nome.toLowerCase().includes(termo)
+    );
 
-        if (filtro === "concluidas") {
-            return tarefa.concluida;
-        }
+    resultado.forEach(d => {
+        const linha = document.createElement("tr");
 
-        return true;
-    });
+        const valores = [
+            d.nome,
+            ...d.notas.map(n => n.toFixed(1)),
+            d.media.toFixed(2),
+            d.situacao
+        ];
 
-    filtradas.sort((a, b) => {
-        return (a.data + a.horario)
-            .localeCompare(b.data + b.horario);
-    });
+        valores.forEach((valor, indice) => {
+            const celula = document.createElement("td");
+            celula.textContent = valor;
 
-    if (filtradas.length === 0) {
-        lista.innerHTML =
-            '<li class="vazio">Nenhuma tarefa encontrada.</li>';
-    }
+            if (indice === 6) {
+                celula.className = d.media >= 7
+                    ? "aprovado"
+                    : "recuperacao";
+            }
 
-    filtradas.forEach(tarefa => {
-        const item = document.createElement("li");
+            linha.appendChild(celula);
+        });
 
-        item.className = tarefa.concluida
-            ? "item concluida"
-            : "item";
+        // Botão editar
+        const acoes = document.createElement("td");
 
-        const informacoes = document.createElement("div");
+        const editar = document.createElement("button");
+        editar.textContent = "Editar";
+        editar.className = "editar";
+        editar.onclick = () => editarDisciplina(d.id);
 
-        const nome = document.createElement("strong");
-        nome.className = "nome";
-        nome.textContent = tarefa.nome;
-
-        const detalhes = document.createElement("p");
-
-        const dataFormatada = tarefa.data
-            ? tarefa.data.split("-").reverse().join("/")
-            : "Sem data";
-
-        detalhes.textContent =
-            dataFormatada + " - " + (tarefa.horario || "Sem horário");
-
-        informacoes.append(nome, detalhes);
-
-        const acoes = document.createElement("div");
-        acoes.className = "acoes";
-
-        const concluir = document.createElement("button");
-        concluir.textContent = tarefa.concluida
-            ? "Desfazer"
-            : "Concluir";
-
-        concluir.onclick = () => concluirTarefa(tarefa.id);
-
+        // Botão excluir
         const excluir = document.createElement("button");
         excluir.textContent = "Excluir";
-        excluir.className = "btn-excluir";
+        excluir.className = "excluir";
+        excluir.onclick = () => excluirDisciplina(d.id);
 
-        excluir.onclick = () => excluirTarefa(tarefa.id);
+        acoes.append(editar, excluir);
+        linha.appendChild(acoes);
 
-        acoes.append(concluir, excluir);
-        item.append(informacoes, acoes);
-
-        lista.appendChild(item);
+        lista.appendChild(linha);
     });
 
-    document.getElementById("total").textContent =
-        tarefas.length;
+    document.getElementById("vazio").hidden =
+        resultado.length > 0;
 
-    document.getElementById("pendentes").textContent =
-        tarefas.filter(t => !t.concluida).length;
-
-    document.getElementById("concluidas").textContent =
-        tarefas.filter(t => t.concluida).length;
+    atualizarResumo();
 }
 
-mostrarTarefas();
+// Editar disciplina
+function editarDisciplina(id) {
+    const d = disciplinas.find(item => item.id === id);
+
+    if (!d) return;
+
+    document.getElementById("idEdicao").value = d.id;
+    document.getElementById("disciplina").value = d.nome;
+
+    d.notas.forEach((nota, i) => {
+        document.getElementById("nota" + (i + 1)).value = nota;
+    });
+
+    document.getElementById("btnSalvar").textContent =
+        "Salvar alterações";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar disciplina";
+
+    document.getElementById("cancelar").hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Excluir disciplina
+function excluirDisciplina(id) {
+    if (!confirm("Deseja excluir esta disciplina?")) return;
+
+    disciplinas = disciplinas.filter(d => d.id !== id);
+
+    salvarDados();
+    listarDisciplinas();
+
+    if (Number(document.getElementById("idEdicao").value) === id) {
+        limparFormulario();
+    }
+}
+
+// Atualizar resumo
+function atualizarResumo() {
+    document.getElementById("total").textContent =
+        disciplinas.length;
+
+    document.getElementById("aprovadas").textContent =
+        disciplinas.filter(d => d.media >= 7).length;
+
+    document.getElementById("recuperacao").textContent =
+        disciplinas.filter(d => d.media < 7).length;
+}
+
+// Pesquisa
+document.getElementById("pesquisa").addEventListener(
+    "input",
+    listarDisciplinas
+);
+
+// Cancelar edição
+document.getElementById("cancelar").addEventListener(
+    "click",
+    limparFormulario
+);
+
+// Inicializar sistema
+listarDisciplinas();
