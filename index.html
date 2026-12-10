@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rotina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>📅 Minha Rotina</h1>
+        <p>Organize seu dia e não esqueça suas tarefas!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="formulario">
+            <h2>Adicionar tarefa</h2>
+
+            <input type="text" id="tarefa"
+                placeholder="Digite sua tarefa">
+
+            <input type="date" id="data">
+
+            <input type="time" id="horario">
+
+            <button onclick="adicionarTarefa()">
+                Adicionar tarefa
+            </button>
+        </section>
+
+        <section class="resumo">
+            <div class="card">
+                <h3 id="total">0</h3>
+                <p>Total</p>
+            </div>
+
+            <div class="card">
+                <h3 id="pendentes">0</h3>
+                <p>Pendentes</p>
+            </div>
+
+            <div class="card">
+                <h3 id="concluidas">0</h3>
+                <p>Concluídas</p>
+            </div>
+        </section>
+
+        <section class="lista">
+            <h2>Minhas tarefas</h2>
+
+            <select id="filtro" onchange="mostrarTarefas()">
+                <option value="todas">Todas</option>
+                <option value="pendentes">Pendentes</option>
+                <option value="concluidas">Concluídas</option>
+            </select>
+
+            <ul id="listaTarefas"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Minha Rotina © 2026 - Organize seu cotidiano</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

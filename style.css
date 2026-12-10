@@ -1,0 +1,161 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+header {
+    background: #3157c8;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 30px auto;
+}
+
+.formulario, .lista {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #3157c8;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    background: #3157c8;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+button:hover {
+    background: #203e9e;
+}
+
+.resumo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    text-align: center;
+    padding: 20px 5px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+.card h3 {
+    color: #3157c8;
+    font-size: 25px;
+}
+
+.card p {
+    margin-top: 5px;
+}
+
+.lista ul {
+    list-style: none;
+}
+
+.item {
+    background: #f3f5fa;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item.concluida {
+    opacity: 0.65;
+}
+
+.item.concluida .nome {
+    text-decoration: line-through;
+}
+
+.acoes {
+    display: flex;
+    gap: 5px;
+}
+
+.acoes button {
+    padding: 8px;
+    font-size: 13px;
+}
+
+.btn-excluir {
+    background: #dc3545;
+}
+
+.btn-excluir:hover {
+    background: #a71d2a;
+}
+
+.vazio {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+@media (max-width: 500px) {
+    .resumo {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        min-width: 28%;
+    }
+
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
